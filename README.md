@@ -157,12 +157,20 @@ The ingress exposes a single host, `django.local`, and routes multiple API paths
 
 | Path | Kubernetes service |
 | --- | --- |
-| `/api/products/` | `catalog-service` |
-| `/api/categories/` | `catalog-service` |
-| `/api/orders/` | `orders-service` |
-| `/api/users/` | `users-service` |
+| `/api/products/` | `catalog-service:8000` |
+| `/api/categories/` | `catalog-service:8000` |
+| `/api/orders/` | `orders-service:8000` |
+| `/api/users/` | `users-service:8000` |
 
 This demonstrates multiple APIs pointing to one service, while the project still contains multiple independently deployable services.
+
+The same API paths are defined in the Django program files and in the ingress:
+
+- `services/catalog/service/urls.py` and `k8s/ingress.yaml`: `/api/products/`, `/api/categories/`
+- `services/orders/service/urls.py` and `k8s/ingress.yaml`: `/api/orders/`
+- `services/users/service/urls.py` and `k8s/ingress.yaml`: `/api/users/`
+
+The Django containers, Kubernetes Services, and ingress backends all use port `8000`.
 
 ## Project Layout
 
