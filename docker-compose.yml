@@ -1,0 +1,49 @@
+services:
+  catalog:
+    build:
+      context: ./services/catalog
+    image: catalog-service:local
+    container_name: catalog-service
+    ports:
+      - "8001:8000"
+    environment:
+      DJANGO_DEBUG: "1"
+      SERVICE_NAME: catalog-service
+
+  orders:
+    build:
+      context: ./services/orders
+    image: orders-service:local
+    container_name: orders-service
+    ports:
+      - "8002:8000"
+    environment:
+      DJANGO_DEBUG: "1"
+      SERVICE_NAME: orders-service
+
+  users:
+    build:
+      context: ./services/users
+    image: users-service:local
+    container_name: users-service
+    ports:
+      - "8003:8000"
+    environment:
+      DJANGO_DEBUG: "1"
+      SERVICE_NAME: users-service
+
+  jenkins:
+    image: jenkins/jenkins:lts
+    container_name: django-jenkins
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./:/workspace
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=true"
+
+volumes:
+  jenkins_home:

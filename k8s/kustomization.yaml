@@ -1,0 +1,7 @@
+resources:
+  - namespace.yaml
+  - catalog.yaml
+  - orders.yaml
+  - users.yaml
+  - ingress.yaml
+
