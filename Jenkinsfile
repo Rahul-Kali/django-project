@@ -92,7 +92,10 @@ pipeline {
             steps {
                 script {
                     if (isUnix()) {
-                        sh './scripts/verify-k8s.sh'
+                       sh '''
+                       chmod +x scripts/verify-k8s.sh
+                       ./scripts/verify-k8s.sh
+                       '''
                     } else {
                         powershell '.\\scripts\\verify-k8s.ps1'
                     }
