@@ -72,7 +72,7 @@ docker exec django-jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 
 Create a Pipeline job that points to this repository and uses the root `Jenkinsfile`.
 
-The included pipeline validates the Django files, validates the Kubernetes manifests, builds images inside Minikube, deploys with `kubectl apply -k k8s`, waits for rollout, and verifies the ingress APIs. It supports Linux and Windows Jenkins agents.
+The included pipeline validates the Django files, validates the Kubernetes manifests, runs the Minikube image build commands directly in the `Jenkinsfile`, deploys with `kubectl apply -k k8s`, waits for rollout, and verifies the ingress APIs. It supports Linux and Windows Jenkins agents.
 
 Your Jenkins agent needs access to:
 

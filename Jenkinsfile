@@ -48,9 +48,21 @@ pipeline {
             steps {
                 script {
                     if (isUnix()) {
-                        sh './scripts/minikube-build.sh'
+                        sh '''
+                            eval "$(minikube docker-env)"
+                            docker build -t catalog-service:local ./services/catalog
+                            docker build -t orders-service:local ./services/orders
+                            docker build -t users-service:local ./services/users
+                            docker images | grep -E "catalog-service|orders-service|users-service"
+                        '''
                     } else {
-                        powershell '.\\scripts\\minikube-build.ps1'
+                        powershell '''
+                            minikube docker-env --shell powershell | Invoke-Expression
+                            docker build -t catalog-service:local .\\services\\catalog
+                            docker build -t orders-service:local .\\services\\orders
+                            docker build -t users-service:local .\\services\\users
+                            docker images | Select-String "catalog-service|orders-service|users-service"
+                        '''
                     }
                 }
             }
