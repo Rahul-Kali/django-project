@@ -12,8 +12,11 @@ $headers = @{ Host = "django.local" }
 $paths = @(
     "/api/products/",
     "/api/categories/",
+    "/api/catalog/pods/",
     "/api/orders/",
-    "/api/users/"
+    "/api/orders/pods/",
+    "/api/users/",
+    "/api/users/pods/"
 )
 
 Write-Host "Cluster objects:"

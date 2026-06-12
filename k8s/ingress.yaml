@@ -25,6 +25,13 @@ spec:
                 name: catalog-service
                 port:
                   number: 8000
+          - path: /api/catalog/pods/
+            pathType: Prefix
+            backend:
+              service:
+                name: catalog-service
+                port:
+                  number: 8000
           - path: /api/orders/
             pathType: Prefix
             backend:
@@ -32,7 +39,21 @@ spec:
                 name: orders-service
                 port:
                   number: 8000
+          - path: /api/orders/pods/
+            pathType: Prefix
+            backend:
+              service:
+                name: orders-service
+                port:
+                  number: 8000
           - path: /api/users/
+            pathType: Prefix
+            backend:
+              service:
+                name: users-service
+                port:
+                  number: 8000
+          - path: /api/users/pods/
             pathType: Prefix
             backend:
               service:

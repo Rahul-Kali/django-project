@@ -159,18 +159,23 @@ The ingress exposes a single host, `django.local`, and routes multiple API paths
 | --- | --- |
 | `/api/products/` | `catalog-service:8000` |
 | `/api/categories/` | `catalog-service:8000` |
+| `/api/catalog/pods/` | `catalog-service:8000` |
 | `/api/orders/` | `orders-service:8000` |
+| `/api/orders/pods/` | `orders-service:8000` |
 | `/api/users/` | `users-service:8000` |
+| `/api/users/pods/` | `users-service:8000` |
 
 This demonstrates multiple APIs pointing to one service, while the project still contains multiple independently deployable services.
 
 The same API paths are defined in the Django program files and in the ingress:
 
-- `services/catalog/service/urls.py` and `k8s/ingress.yaml`: `/api/products/`, `/api/categories/`
-- `services/orders/service/urls.py` and `k8s/ingress.yaml`: `/api/orders/`
-- `services/users/service/urls.py` and `k8s/ingress.yaml`: `/api/users/`
+- `services/catalog/service/urls.py` and `k8s/ingress.yaml`: `/api/products/`, `/api/categories/`, `/api/catalog/pods/`
+- `services/orders/service/urls.py` and `k8s/ingress.yaml`: `/api/orders/`, `/api/orders/pods/`
+- `services/users/service/urls.py` and `k8s/ingress.yaml`: `/api/users/`, `/api/users/pods/`
 
 The Django containers, Kubernetes Services, and ingress backends all use port `8000`.
+
+Each Kubernetes Deployment requests `2` pods with `replicas: 2`. The pod-info APIs return `wanted_pods`, `pod`, and `namespace`, using Kubernetes environment variables from the downward API.
 
 ## Project Layout
 

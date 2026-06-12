@@ -22,6 +22,16 @@ spec:
           env:
             - name: SERVICE_NAME
               value: catalog-service
+            - name: WANTED_PODS
+              value: "2"
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
           readinessProbe:
             httpGet:
               path: /health/

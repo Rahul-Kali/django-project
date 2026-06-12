@@ -5,8 +5,11 @@ INGRESS_IP="${1:-$(minikube ip)}"
 PATHS=(
   "/api/products/"
   "/api/categories/"
+  "/api/catalog/pods/"
   "/api/orders/"
+  "/api/orders/pods/"
   "/api/users/"
+  "/api/users/pods/"
 )
 
 echo "Cluster objects:"

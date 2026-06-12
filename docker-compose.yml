@@ -9,6 +9,7 @@ services:
     environment:
       DJANGO_DEBUG: "1"
       SERVICE_NAME: catalog-service
+      WANTED_PODS: "1"
 
   orders:
     build:
@@ -20,6 +21,7 @@ services:
     environment:
       DJANGO_DEBUG: "1"
       SERVICE_NAME: orders-service
+      WANTED_PODS: "1"
 
   users:
     build:
@@ -31,6 +33,7 @@ services:
     environment:
       DJANGO_DEBUG: "1"
       SERVICE_NAME: users-service
+      WANTED_PODS: "1"
 
   jenkins:
     image: jenkins/jenkins:lts
